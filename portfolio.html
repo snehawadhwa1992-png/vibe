@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My AI Creative Journey | Sneha Wadhwa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #FDFCFB 0%, #F5F5F0 100%);
+            color: #2C2C2C;
+            overflow-x: hidden;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FDFCFB 100%);
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: #0D3B3B;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .header h2 {
+            font-size: 1.2rem;
+            color: #7A7A7A;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .speech-bubble {
+            position: relative;
+            background: linear-gradient(135deg, #FFF9EB 0%, #FFF5E1 100%);
+            border: 2px solid #C9A961;
+            border-radius: 12px;
+            padding: 25px 35px;
+            max-width: 700px;
+            margin: 20px auto;
+            box-shadow: 0 4px 15px rgba(201, 169, 97, 0.2);
+        }
+
+        .speech-bubble:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50px;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+            border-top-color: #C9A961;
+            border-bottom: 0;
+            margin-left: -15px;
+        }
+
+        .speech-bubble:before {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50px;
+            width: 0;
+            height: 0;
+            border: 13px solid transparent;
+            border-top-color: #FFF9EB;
+            border-bottom: 0;
+            margin-left: -13px;
+        }
+
+        /* Journey Container */
+        .journey-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 40px;
+        }
+
+        /* SVG Path */
+        .path-svg {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Checkpoint */
+        .checkpoint {
+            position: relative;
+            margin: 150px auto;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .checkpoint-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #0F5257;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F0 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(15, 82, 87, 0.2);
+            position: relative;
+        }
+
+        .checkpoint-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(15, 82, 87, 0.3);
+        }
+
+        .checkpoint-circle.opening { background: linear-gradient(135deg, #FFF9EB, #FFF5E1); border-color: #C9A961; }
+        .checkpoint-circle.act1 { background: linear-gradient(135deg, #E8F5F0, #D4EDE6); border-color: #0F5257; }
+        .checkpoint-circle.act2 { background: linear-gradient(135deg, #F5F0E8, #EDE6D4); border-color: #C9A961; }
+        .checkpoint-circle.act3 { background: linear-gradient(135deg, #E8F0F5, #D4E6ED); border-color: #0F5257; }
+        .checkpoint-circle.resolution { background: linear-gradient(135deg, #F5E8F0, #EDD4E6); border-color: #C9A961; }
+        .checkpoint-circle.closing { background: linear-gradient(135deg, #FFF9EB, #FFF5E1); border-color: #0F5257; }
+
+        .checkpoint-icon {
+            font-size: 3rem;
+        }
+
+        .checkpoint-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0D3B3B;
+            margin-bottom: 15px;
+        }
+
+        .checkpoint-subtitle {
+            font-size: 1.1rem;
+            color: #7A7A7A;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        /* Content Panel */
+        .content-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: white;
+            border-radius: 12px;
+            margin: 30px auto;
+            max-width: 900px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-top: 4px solid #C9A961;
+        }
+
+        .content-panel.active {
+            max-height: 5000px;
+            padding: 45px;
+        }
+
+        .content-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            border: 2px solid #0F5257;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #0D3B3B;
+            letter-spacing: 0.5px;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 82, 87, 0.2);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0F5257 0%, #0D3B3B 100%);
+            color: white;
+            border-color: #0D3B3B;
+        }
+
+        .tab-btn.project { border-color: #0F5257; }
+        .tab-btn.project.active { background: linear-gradient(135deg, #0F5257 0%, #0D3B3B 100%); }
+        
+        .tab-btn.reading { border-color: #C9A961; }
+        .tab-btn.reading.active { background: linear-gradient(135deg, #C9A961 0%, #B89647 100%); color: #2C2C2C; }
+        
+        .tab-btn.learning { border-color: #0F5257; }
+        .tab-btn.learning.active { background: linear-gradient(135deg, #0F5257 0%, #0D3B3B 100%); }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* List Styling */
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 40px;
+            line-height: 2;
+        }
+
+        li {
+            margin: 10px 0;
+            text-align: left;
+        }
+
+        ul ul {
+            margin-top: 10px;
+            padding-left: 30px;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: linear-gradient(135deg, #0D3B3B 0%, #0F5257 100%);
+            border-radius: 10px;
+            padding: 35px;
+            margin: 25px 0;
+            font-style: italic;
+            position: relative;
+            color: #F5F5F0;
+            font-weight: 300;
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .quote-box:before {
+            content: '"';
+            font-size: 6rem;
+            color: rgba(201, 169, 97, 0.3);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .quote-author {
+            text-align: right;
+            margin-top: 20px;
+            font-weight: 400;
+            color: #E0E0E0;
+            font-style: normal;
+        }
+
+        /* Project Card */
+        .project-card {
+            background: linear-gradient(135deg, #FDFCFB 0%, #FFFFFF 100%);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 25px 0;
+            border-left: 4px solid #C9A961;
+        }
+
+        .project-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #0F5257;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Insight Badge */
+        .insight-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #C9A961 0%, #B89647 100%);
+            color: #2C2C2C;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 10px 5px;
+            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.3);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Principle Box */
+        .principle-box {
+            background: linear-gradient(135deg, #E8F5F0 0%, #FDFCFB 100%);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 25px 0;
+            position: relative;
+            border: 2px solid #0F5257;
+        }
+
+        .principle-number {
+            position: absolute;
+            top: -20px;
+            left: 25px;
+            background: linear-gradient(135deg, #C9A961 0%, #B89647 100%);
+            color: #2C2C2C;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+        }
+
+        .principle-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #0D3B3B;
+            margin-bottom: 15px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #0D3B3B 0%, #0F5257 100%);
+            color: #F5F5F0;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 100px;
+        }
+
+        .footer h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .footer a {
+            color: #C9A961;
+            text-decoration: none;
+            font-weight: 400;
+        }
+
+        .footer a:hover {
+            color: #B89647;
+        }
+
+        /* Link Button */
+        .link-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #0F5257 0%, #0D3B3B 100%);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 15px 5px;
+            box-shadow: 0 4px 15px rgba(15, 82, 87, 0.3);
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(15, 82, 87, 0.4);
+            background: linear-gradient(135deg, #0D3B3B 0%, #0F5257 100%);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .header h2 { font-size: 1rem; }
+            .checkpoint-circle { width: 100px; height: 100px; }
+            .checkpoint-label { font-size: 1.5rem; }
+            .journey-container { padding: 0 20px; }
+            .content-panel.active { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>How Should We Approach Creative Collaboration with AI?</h1>
+        <h2>A Journey Through Six Weeks of Vibe Coding</h2>
+        <div class="speech-bubble">
+            <p><strong>When I started, I asked:</strong> "Can AI help me create what I imagine?"<br>
+            <strong>Six weeks later:</strong> "How should we work together when both of us are flawed, capable, limited, and powerful in different ways?"</p>
+        </div>
+    </div>
+
+    <!-- Journey Container -->
+    <div class="journey-container">
+        <!-- Decorative Path -->
+        <svg class="path-svg" viewBox="0 0 400 4000" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 200 50 Q 250 250, 200 450 Q 150 650, 200 850 Q 250 1050, 200 1250 Q 150 1450, 200 1650 Q 250 1850, 200 2050 Q 150 2250, 200 2450" 
+                  stroke="#C9A961" 
+                  stroke-width="3" 
+                  stroke-dasharray="10,10" 
+                  fill="none"
+                  opacity="0.4"/>
+        </svg>
+
+        <!-- OPENING -->
+        <div class="checkpoint">
+            <div class="checkpoint-circle opening" onclick="toggleContent('opening')">
+                <span class="checkpoint-icon">🚀</span>
+            </div>
+            <div class="checkpoint-label">Opening</div>
+            <div class="checkpoint-subtitle">A Conversation About Partnership</div>
+            
+            <div class="content-panel" id="opening-content">
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    I started with <strong>skepticism</strong> and a Claude subscription I wasn't sure was worth it. 
+                    Coding fascinated me, but I'd only used ChatGPT and Gemini before. Could AI actually help me 
+                    <em>create what I imagine?</em>
+                </p>
+                <br>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    Six weeks later, I'm answering a different question: <strong style="color: #C9A961;">
+                    How should we collaborate when both of us are flawed, capable, limited, and powerful in different ways?</strong>
+                </p>
+                <div class="insight-badge">📍 This is my honest account</div>
+            </div>
+        </div>
+
+        <!-- ACT 1: THE EXCITEMENT -->
+        <div class="checkpoint">
+            <div class="checkpoint-circle act1" onclick="toggleContent('act1')">
+                <span class="checkpoint-icon">✨</span>
+            </div>
+            <div class="checkpoint-label">Act 1: The Excitement</div>
+            <div class="checkpoint-subtitle">Week 1 - "Look What I Created!"</div>
+            
+            <div class="content-panel" id="act1-content">
+                <div class="content-tabs">
+                    <button class="tab-btn project active" onclick="showTab('act1', 'project')">📦 Project</button>
+                    <button class="tab-btn reading" onclick="showTab('act1', 'reading')">📖 Reading</button>
+                    <button class="tab-btn learning" onclick="showTab('act1', 'learning')">💡 Learning</button>
+                </div>
+
+                <!-- Project Tab -->
+                <div class="tab-content active" id="act1-project">
+                    <div class="project-card">
+                        <h3 class="project-title">Interactive Story: The Widower's Email</h3>
+                        <p><strong>The Concept:</strong> An elderly widower tries to log into his late wife's email to find her pie recipe. Each failed password (Martha1981, BlueHouse, Daisy) triggers memories—their wedding, first home, their dog. When he finally types "Password," the email opens but contains just one line: <em>"You'll remember it when you need to."</em> He smiles, realizing he already does.</p>
+                        <br>
+                        <a href="https://snehawadhwa1992-png.github.io/Week-1/" class="link-btn" target="_blank">🔗 Experience the Interactive Story</a>
+                        <br><br>
+                        
+                        <h4 style="color: #0F5257; margin-top: 25px;">The Experience: An Emotional Journey</h4>
+                        
+                        <p style="margin-top: 15px;"><strong>This was my first time interacting with Claude.</strong> My previous experience had been with ChatGPT or Gemini. Coding was new to me, but it always fascinated me (it still does!).</p>
+                        
+                        <p style="margin-top: 15px;">My experience of working with Claude during the class was deeply emotional:</p>
+                        
+                        <div style="background: #FFF9EB; padding: 20px; border-left: 5px solid #F9A825; border-radius: 0 10px 10px 0; margin: 20px 0;">
+                            <p><strong style="color: #F57C00;">Skepticism → "Look What I Created!"</strong></p>
+                            <p style="margin-top: 10px;">Investing in a Claude subscription was a commitment I wasn't ready for. After a lot of thought, I decided to purchase it during the class. I was happy but still uncertain about how it would go.</p>
+                            <p style="margin-top: 10px;"><strong>But it did!!!</strong> I was happy with what I created in my first attempt. Multiple interactive screens with AI-generated images that shifted with each password—emotional, atmospheric, <em>real</em>.</p>
+                            <div class="insight-badge" style="margin-top: 15px;">🎨 Created in ONE class session!</div>
+                        </div>
+                        
+                        <div style="background: #FFF9EB; padding: 20px; border-left: 5px solid #D32F2F; border-radius: 0 10px 10px 0; margin: 20px 0;">
+                            <p><strong style="color: #C62828;">"Let Me Enhance It" → Frustration</strong></p>
+                            <p style="margin-top: 10px;">While the first achievement came easy, it wasn't easy to perfect the product how I wanted it to be. It still is incomplete—what I created during class got deleted :/</p>
+                            <p style="margin-top: 10px;">The gap between rapid creation and the vision in my head became painfully clear.</p>
+                        </div>
+                        
+                        <div style="background: #E8F5F0; padding: 20px; border-left: 5px solid #43A047; border-radius: 0 10px 10px 0; margin: 20px 0;">
+                            <p><strong style="color: #0D3B3B;">Frustration → Hope</strong></p>
+                            <p style="margin-top: 10px;">While I still carry skepticism and frustration with me, I am hopeful this will turn out well. My hope comes from my experience working with ChatGPT in my previous role—when I trained it to generate scripts and lesson plans, the journey was the same.</p>
+                            <p style="margin-top: 10px;"><strong>I think if I master the art of interacting with Claude, I will achieve success.</strong> Isn't that the gist about learning AI? What you make of it, what you do with it, how you experiment with it!</p>
+                        </div>
+                        
+                        <p style="margin-top: 20px; font-size: 1.1rem;"><strong style="color: #C9A961;">The Question That Emerged:</strong> If AI makes creation feel effortless, why does it still feel incomplete? Why is there still a gap between the speed of execution and the clarity of vision?</p>
+                    </div>
+                </div>
+
+                <!-- Reading Tab -->
+                <div class="tab-content" id="act1-reading">
+                    <div class="quote-box">
+                        <p>"The breadth of the term 'artificial intelligence' gives us license to consider all these elements and how they are deeply imbricated: from the politics of intelligence to the mass harvesting of data... The task is to remain sensitive to the terrain and to watch the shifting and plastic meanings of the term 'artificial intelligence'—like a container into which various things are placed and then removed—because that, too, is part of the story."</p>
+                        <div class="quote-author">— Kate Crawford, Atlas of AI</div>
+                    </div>
+                    
+                    <h4 style="color: #0F5257; margin-top: 25px;">Why This Passage Matters</h4>
+                    
+                    <p style="margin-top: 15px;">I chose this passage because <strong>it refuses to treat AI as merely a technical system or a neutral tool.</strong></p>
+                    
+                    <p style="margin-top: 15px;">Crawford situates AI in a <em>dense web of social, political, and material relations</em>—from who controls data to how environments and bodies are impacted. This view <strong style="color: #C9A961;">disrupts the popular narrative of AI as purely "innovation"</strong> and instead forces us to see it as a shifting network of power and meaning.</p>
+                    
+                    <div style="background: #E8F5F0; padding: 20px; border-radius: 10px; border: 3px solid #43A047; margin: 20px 0;">
+                        <p><strong>The Insight:</strong> AI isn't a clean, technical container—it's messy, political, always changing. What we call "AI" today might mean something completely different tomorrow. And who decides what goes in that container? Who benefits from what gets left out?</p>
+                    </div>
+                    
+                    <p><strong>Crawford's Questions Became My Questions:</strong></p>
+                    <ul style="margin: 15px 0 15px 40px; line-height: 2;">
+                        <li><strong>What gets placed into the "AI" container?</strong> What gets removed? Who decides?</li>
+                        <li><strong>If the meanings are constantly reconstructed,</strong> who gets to define them? Governments? Corporations? Artists? Citizens?</li>
+                        <li><strong>How do we remain "sensitive to the terrain"</strong> without being overwhelmed by its volatility?</li>
+                    </ul>
+                    <br>
+                    <p style="font-size: 1.1rem;">My story was ostensibly about memory and love—<em>human</em> experiences. But I created it through AI-generated images, AI-structured interactions, AI-processed prompts.</p>
+                    
+                    <p style="margin-top: 15px; font-size: 1.1rem;"><strong style="color: #0F5257;">What was mine? What was AI's? What had I actually created?</strong></p>
+                    
+                    <p style="margin-top: 15px;">Crawford was showing me that the technology itself—the AI I'd used to create the story—was also about power, data, politics, exclusion. The "container" held more than I'd realized.</p>
+                </div>
+
+                <!-- Learning Tab -->
+                <div class="tab-content" id="act1-learning">
+                    <div class="insight-badge" style="display: block; text-align: center; font-size: 1.3rem; padding: 20px;">
+                        💡 First Insight
+                    </div>
+                    <div class="principle-box">
+                        <h3 style="color: #0F5257; font-size: 1.5rem;">AI can make ideas tangible with astonishing speed.</h3>
+                        <p style="margin-top: 15px;">But we must ask: <strong>What's in the container?</strong> What are we actually creating when we create <em>with</em> AI?</p>
+                        <p style="margin-top: 15px;">The excitement is real. The questions beneath it are real too.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACT 2: THE STRUGGLE -->
+        <div class="checkpoint">
+            <div class="checkpoint-circle act2" onclick="toggleContent('act2')">
+                <span class="checkpoint-icon">⚡</span>
+            </div>
+            <div class="checkpoint-label">Act 2: The Struggle</div>
+            <div class="checkpoint-subtitle">Weeks 2-4 - "Training It"</div>
+            
+            <div class="content-panel" id="act2-content">
+                <div class="content-tabs">
+                    <button class="tab-btn project active" onclick="showTab('act2', 'project')">📦 Projects</button>
+                    <button class="tab-btn reading" onclick="showTab('act2', 'reading')">📖 Reading</button>
+                    <button class="tab-btn learning" onclick="showTab('act2', 'learning')">💡 Learning</button>
+                </div>
+
+                <!-- Project Tab -->
+                <div class="tab-content active" id="act2-project">
+                    <div class="project-card">
+                        <h3 class="project-title">Project 1: Nomi - Design Empathy Check Chatbot</h3>
+                        <p><strong>The Context:</strong> This came directly from my capstone research—months of expert interviews with AARP, GetSetUp, Sindora Keppel Senior, and Harvard Psychology. I'd developed five evidence-based design principles for AgeTech. The problem was clear: hidden biases in design culture meant designers kept losing sight of user-centric principles when creating for aging populations.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>The Idea:</strong> What if I could build an AI assistant that interrupts bias in real-time? Something that asks designers reflection questions and turns abstract values like "be empathetic" into actionable prompts?</p>
+                        <br>
+                        <a href="./nomi-chatbot.html" class="link-btn" target="_blank">💬 Try Nomi Chatbot</a>
+                        <br><br>
+                        
+                        <h4 style="color: #C9A961; margin-top: 25px;">The Process: What I Loved</h4>
+                        
+                        <div style="background: #E8F5F0; padding: 20px; border-left: 5px solid #43A047; border-radius: 0 10px 10px 0; margin: 20px 0;">
+                            <p><strong style="color: #0D3B3B;">The Sheer Ability of AI to Make an Idea Tangible</strong></p>
+                            <p style="margin-top: 10px;">I was always fascinated about chatbots—what it takes to train them to engage with users. I thought it was a complex process, that I would need a team of developers to do this.</p>
+                            <p style="margin-top: 10px;"><strong>Creating a working chatbot prototype in one hour was astonishing.</strong></p>
+                            <div class="insight-badge" style="margin-top: 15px; background: #0F5257; border-color: #0D3B3B;">🎉 From concept to working prototype in 60 minutes!</div>
+                            <p style="margin-top: 15px;">This is where I started to understand: <strong style="color: #0D3B3B;">My creativity lies in thinking what's possible, and AI creativity lies in making that possible.</strong></p>
+                        </div>
+                        
+                        <h4 style="color: #C9A961; margin-top: 25px;">What Was Hard: Training It</h4>
+                        
+                        <div style="background: #FFF9EB; padding: 20px; border-left: 5px solid #D32F2F; border-radius: 0 10px 10px 0; margin: 20px 0;">
+                            <p><strong style="color: #C62828;">The Limitation of Scope</strong></p>
+                            <p style="margin-top: 10px;">Because I could not do API integration, the scope was limited. It still is limited to what it can do.</p>
+                            <p style="margin-top: 10px;">Nomi could <em>ask</em> questions, but it couldn't embody the depth of understanding I'd developed through months of research. It was surface-level. It couldn't pick up nuanced cues from a designer's language. It couldn't recognize when someone was making assumptions versus genuinely reflecting.</p>
+                            <p style="margin-top: 15px;"><strong>My next step would be:</strong> Provide examples of conversations and train the chatbot using those, creating a conversation flow that would help it pick up cues and respond accordingly.</p>
+                            <p style="margin-top: 10px;">But that's the gap—between rapid prototyping and deep implementation. Between what looks like understanding and what actually <em>is</em> understanding.</p>
+                        </div>
+                        
+                        <p style="margin-top: 20px; font-size: 1.1rem;"><strong>The excitement of creation collided with the reality of implementation.</strong> What came quickly wasn't quite <em>right</em>.</p>
+                    </div>
+
+                    <div class="project-card" style="margin-top: 30px; border-color: #0F5257;">
+                        <h3 class="project-title" style="color: #0F5257;">Project 2: AgeTech Design Principles Assessment Tool</h3>
+                        <p><strong>Different Approach:</strong> Outside vibe coding class, I needed a comprehensive assessment tool for my capstone. I used vibe coding to prototype it.</p>
+                        <a href="./agetech-assessment-tool-v5.html" class="link-btn" target="_blank">🔗 View Assessment Tool</a>
+                        <br><br>
+                        <p><strong>The Result:</strong> Interactive assessment with <strong>54 questions across 5 design foundations</strong>—complete, functional, polished.</p>
+                        <ul style="margin: 15px 0 15px 40px; line-height: 2;">
+                            <li>Clean, accessible interface</li>
+                            <li>Progressive disclosure (questions revealed section by section)</li>
+                            <li>Real-time score calculation</li>
+                            <li>Visual feedback (radar charts showing strengths/gaps)</li>
+                            <li>Actionable recommendations based on scores</li>
+                        </ul>
+                        <br>
+                        <p><strong style="color: #0F5257;">Why It Worked:</strong> I had <em>extreme clarity</em> about what I needed. The assessment wasn't exploratory—it was structured. I knew which questions mapped to which principles. I had research evidence. I understood the scoring logic.</p>
+                        <div class="insight-badge" style="background: #0F5257; border-color: #0D3B3B;">✅ Clarity = AI Excellence</div>
+                    </div>
+
+                    <div style="margin-top: 30px; padding: 20px; background: #FFF3E0; border: 3px solid #FF6F00; border-radius: 15px;">
+                        <h4 style="color: #FF6F00;">The Distinction I Learned:</h4>
+                        <p><strong>Nomi (struggled):</strong> Needed to understand context, pick up cues, have genuine conversation—things AI can simulate but not authentically do. Required <em>appearance</em> of empathy without <em>reality</em> of it.</p>
+                        <p style="margin-top: 10px;"><strong>Assessment Tool (succeeded):</strong> Didn't pretend to understand. Asked structured questions based on research evidence and let humans do the interpreting, reflecting, deciding. A tool <em>for</em> human judgment, not a replacement.</p>
+                    </div>
+                </div>
+
+                <!-- Reading Tab -->
+                <div class="tab-content" id="act2-reading">
+                    <div class="quote-box">
+                        <p>"Biased bots and all their coded cousins could also help subvert the status quo by exposing and authenticating the existence of systemic inequality and thus by holding up a 'black mirror' to society, challenging us humans to come to grips with our deeply held cultural and institutionalized biases."</p>
+                        <div class="quote-author">— Ruha Benjamin</div>
+                    </div>
+                    
+                    <h4 style="color: #C9A961; margin-top: 25px;">The Paradox I'm Working On</h4>
+                    
+                    <p style="font-size: 1.1rem; margin-top: 15px;">I chose this passage because <strong>it names exactly what I was experiencing:</strong> the paradox of using AI to combat biases.</p>
+                    
+                    <div style="background: #FFF9EB; padding: 25px; border-radius: 15px; border: 4px solid #D32F2F; margin: 25px 0;">
+                        <p style="font-size: 1.2rem;"><strong style="color: #C62828;">The Contradiction:</strong></p>
+                        <p style="margin-top: 15px;">Biases that are so prevalent could be easily identified through AI—that's the promise. However, the reality (the paradox) is that <strong>AI itself is developed with a lens that promotes discrimination</strong>—be it gender, race, inequality.</p>
+                        <p style="margin-top: 15px;">I was building tools (both Nomi and the assessment) to combat bias in design. But the technology I was using <em>to</em> fight bias was itself biased.</p>
+                    </div>
+                    
+                    <p style="margin-top: 20px;"><strong>My Questions:</strong></p>
+                    <ul style="margin: 15px 0 15px 40px; line-height: 2;">
+                        <li><strong>Can AI become bias-free?</strong> Google Maps developed over time and is still developing to get the best of its features and accuracy in GPS tracking—it is now extending itself to identify potholes, longer/shorter routes. In the beginning, it was also limited. What could lead to AI becoming bias-free?</li>
+                        <li><strong>An AI bot to identify AI biases?</strong> If AI has biases, can we build another AI to detect them? Or does that just create another layer of bias?</li>
+                        <li><strong>If Nomi can't truly understand ageism, what is it actually doing?</strong></li>
+                    </ul>
+                    
+                    <div style="background: #E8F5F0; padding: 20px; border-radius: 10px; border-left: 5px solid #43A047; margin: 25px 0;">
+                        <p><strong style="color: #0D3B3B;">Benjamin's Insight Holds:</strong></p>
+                        <p style="margin-top: 10px;">Even flawed AI can serve as a "black mirror"—a tool that prompts reflection, creates space for examination, structures conversations about bias. It doesn't need to <em>be</em> unbiased itself to help us see our own biases more clearly.</p>
+                        <p style="margin-top: 15px;">The assessment tool works not because it's neutral (it's not), but because it <strong>asks questions rooted in research evidence and requires human judgment to interpret the answers.</strong> It's a scaffold for critical thinking, not a replacement for it.</p>
+                    </div>
+                    
+                    <p style="margin-top: 20px; font-size: 1.1rem;">The paradox doesn't disappear—but maybe that's the point. Maybe the goal isn't to eliminate the paradox but to work with it consciously, aware of what we're using and what it can and cannot do.</p>
+                </div>
+
+                <!-- Learning Tab -->
+                <div class="tab-content" id="act2-learning">
+                    <div class="insight-badge" style="display: block; text-align: center; font-size: 1.3rem; padding: 20px; background: #C9A961; border-color: #B71C1C;">
+                        💡 Second Insight
+                    </div>
+                    <div class="principle-box" style="border-color: #C9A961; background: #FFF9EB;">
+                        <h3 style="color: #C9A961; font-size: 1.5rem;">AI excels when given clear structure and defined parameters.</h3>
+                        <p style="margin-top: 15px;">AI struggles when it needs to simulate human qualities like empathy, contextual understanding, or nuanced judgment.</p>
+                        <br>
+                        <p><strong>The Key:</strong> Knowing which type of task you're working on and designing accordingly.</p>
+                        <br>
+                        <div style="background: #FFF; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <p><strong style="color: #C9A961;">From Nomi & Assessment Tool:</strong></p>
+                            <p style="margin-top: 10px;">Nomi struggled because it needed to <em>be</em> empathetic—to understand context, pick up cues, have genuine conversation. These are things AI can simulate but not authentically do.</p>
+                            <p style="margin-top: 10px;">The assessment tool succeeded because it didn't pretend to understand. It asked structured questions based on research evidence and let humans do the interpreting, reflecting, and deciding. It was a tool <em>for</em> human judgment, not a replacement.</p>
+                        </div>
+                        <br>
+                        <p style="background: #FFF; padding: 15px; border-radius: 10px; border-left: 4px solid #D32F2F;">
+                            <strong>Training AI isn't about making it more human.</strong> It's about understanding what AI actually does well and structuring tasks to leverage those strengths while keeping humans in charge of judgment, context, and meaning.
+                        </p>
+                    </div>
+                    
+                    <div class="principle-box" style="border-color: #0F5257; background: #E8F5F0; margin-top: 30px;">
+                        <h3 style="color: #0F5257; font-size: 1.5rem;">Understanding the Gap: What AI Can and Cannot Do</h3>
+                        <p style="margin-top: 15px;">Later, when I built the People Library (Week 6)—a system to organize relationships as "books" on meaning-based shelves—I discovered something crucial:</p>
+                        <br>
+                        <div style="background: #FFF; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <p><strong>The Gap Is Not a Flaw—It's Information.</strong></p>
+                            <p style="margin-top: 15px;">When Claude helped me characterize people based on my notes, it could identify themes, extract key phrases, structure information. But it couldn't capture the <em>emotional weight</em> of an interaction.</p>
+                            <br>
+                            <p><strong>Example:</strong> I have a mentor who once told me a story about learning to fail gracefully. The <em>words</em> weren't what mattered—it was the <strong>timing</strong> (right after my setback), the <strong>warmth</strong> (humor + self-deprecation), and the <strong>permission</strong> it gave me (to be imperfect).</p>
+                            <p style="margin-top: 10px;"><strong>Claude's Card:</strong> "Mentor. Shared story about failure. Themes: resilience, growth mindset." ✅ Accurate. ❌ Missing the point.</p>
+                            <p style="margin-top: 10px;"><strong>What I Added:</strong> "The way she made failure feel like wisdom instead of shame. The timing—exactly when I needed to hear it."</p>
+                        </div>
+                        <br>
+                        <p style="font-size: 1.1rem;"><strong style="color: #0F5257;">That's the human layer:</strong> Context. Emotional texture. Meaning-making that AI can structure but not create.</p>
+                        <br>
+                        <p><strong>Creativity works based on the clarity you have in your head and how well you articulate it.</strong> But the best collaborations happen when you understand what AI brings (structure, execution, consistency, speed) and what only you can provide (context, emotion, meaning, judgment).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACT 3: THE UNDERSTANDING -->
+        <div class="checkpoint">
+            <div class="checkpoint-circle act3" onclick="toggleContent('act3')">
+                <span class="checkpoint-icon">🎮</span>
+            </div>
+            <div class="checkpoint-label">Act 3: The Understanding</div>
+            <div class="checkpoint-subtitle">Week 5 - "References Work Differently"</div>
+            
+            <div class="content-panel" id="act3-content">
+                <div class="content-tabs">
+                    <button class="tab-btn project active" onclick="showTab('act3', 'project')">📦 Project</button>
+                    <button class="tab-btn reading" onclick="showTab('act3', 'reading')">📖 Reading</button>
+                    <button class="tab-btn learning" onclick="showTab('act3', 'learning')">💡 Learning</button>
+                </div>
+
+                <!-- Project Tab -->
+                <div class="tab-content active" id="act3-project">
+                    <div class="project-card" style="border-color: #0F5257;">
+                        <h3 class="project-title" style="color: #0F5257;">Memory Game: A Remix Experiment</h3>
+                        
+                        <p><strong>The Concept:</strong> Create a game that mixes familiar gaming mechanics in unexpected ways—blending memory matching with time pressure and pattern recognition.</p>
+                        
+                        <br>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="background: #000; padding: 20px; border-radius: 15px; border: 4px solid #1976D2;">
+                                <p style="color: #FFF; margin-bottom: 15px;"><strong>🎮 Game Demo Video</strong></p>
+                                <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 10px;">
+                                    <iframe 
+                                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" 
+                                        src="https://www.youtube.com/embed/QV4cu-XbNqk" 
+                                        frameborder="0" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h4 style="color: #0F5257; margin-top: 30px;">What I Loved: Ideation to Conception</h4>
+                        
+                        <div style="background: #E8F5F0; padding: 20px; border-left: 5px solid #43A047; border-radius: 0 10px 10px 0; margin: 20px 0;">
+                            <p><strong style="color: #0D3B3B;">The Creative Process Was Fascinating</strong></p>
+                            <p style="margin-top: 10px;">Playing with ideas that are around and mixing them up with other games was refreshing. I looked at games like Flappy Bird, Guitar Hero, Super Mario, Pacman—games with simple core mechanics that create addictive experiences.</p>
+                            <p style="margin-top: 15px;"><strong>The exploration:</strong></p>
+                            <ul style="margin: 10px 0 10px 30px; line-height: 1.8;">
+                                <li><strong>Reacting:</strong> Clicking at the right moment (Flappy Bird, Guitar Hero) - looks simple unless you try. The thrill to save yourself, following a path.</li>
+                                <li><strong>Collecting:</strong> Following and gathering toward a goal (Super Mario)</li>
+                                <li><strong>Avoiding:</strong> The thrill to save (Pacman)</li>
+                            </ul>
+                            <p style="margin-top: 15px;">I chose to explore the <strong>"reacting"</strong> mechanic because it seemed exciting—the rush to keep going is addictive.</p>
+                            <div class="insight-badge" style="margin-top: 15px; background: #0F5257; border-color: #0D3B3B;">✨ From remix to reality!</div>
+                        </div>
+                        
+                        <h4 style="color: #C9A961; margin-top: 30px;">What Was Hard: Getting the Right Prompt</h4>
+                        
+                        <div style="background: #FFF9EB; padding: 20px; border-left: 5px solid #D32F2F; border-radius: 0 10px 10px 0; margin: 20px 0;">
+                            <p><strong style="color: #C62828;">The Challenge of References</strong></p>
+                            <p style="margin-top: 10px;">Sometimes the references were not understood by AI, which made it a bit frustrating. The overall process was encouraging, but there were moments where what I meant and what AI interpreted diverged.</p>
+                            <p style="margin-top: 15px;"><strong>For example:</strong> When I referenced "the thrill of Flappy Bird," I meant that specific feeling of barely surviving each obstacle, the tension of timing. AI could process "Flappy Bird" as data—mechanics, gameplay loops—but not the <em>feeling</em> of playing it.</p>
+                            <p style="margin-top: 15px;">Getting the right prompt meant learning to translate emotional intentions into structural descriptions.</p>
+                        </div>
+                        
+                        <h4 style="color: #0F5257; margin-top: 30px;">What I Learned: References Work Differently</h4>
+                        
+                        <div style="background: #E8F5F0; padding: 20px; border-radius: 15px; border: 4px solid #1976D2; margin: 20px 0;">
+                            <p style="font-size: 1.2rem;"><strong style="color: #0F5257;">The Key Insight:</strong></p>
+                            <p style="margin-top: 15px; font-size: 1.1rem;">References work differently with AI. For you, it may come from an emotional aspect—a memory of playing, a feeling you want to recreate, an experience you're drawing from.</p>
+                            <p style="margin-top: 15px; font-size: 1.1rem;"><strong>But for AI, those are just references based on the data it had.</strong> It knows "Flappy Bird" as patterns, mechanics, documented features—not as the visceral experience of frustration-turned-triumph that makes it compelling.</p>
+                            <br>
+                            <p style="background: #FFF; padding: 15px; border-radius: 8px; border-left: 4px solid #1976D2;">
+                                <strong>The gap isn't a limitation to overcome—it's information about how collaboration works.</strong> AI can help me structure and execute game mechanics. But translating the emotional core into those mechanics? That's my job.
+                            </p>
+                        </div>
+                        
+                        <p style="margin-top: 25px; font-size: 1.1rem;">This project showed me that <strong>remixing and experimentation</strong> are where AI collaboration shines—but only when I stay clear about <em>why</em> a reference matters, not just <em>what</em> it is.</p>
+                    </div>
+                </div>
+
+                <!-- Reading Tab -->
+                <div class="tab-content" id="act3-reading">
+                    <div class="quote-box">
+                        <p>"Generative AI challenges conventional definitions of authorship, ownership, creative inspiration, sampling, and remixing."</p>
+                        <div class="quote-author">— Ziv Epstein</div>
+                    </div>
+                    
+                    <h4 style="color: #0F5257; margin-top: 25px;">Why This Matters for Gaming and Remixing</h4>
+                    
+                    <p style="font-size: 1.2rem; margin-top: 20px;">Epstein names exactly what I experienced while building the game: <strong style="color: #0F5257;">We're at a fault line where technology, culture, and human identity collide.</strong></p>
+                    
+                    <div style="background: #E8F5F0; padding: 25px; border-radius: 15px; border: 4px solid #1976D2; margin: 25px 0;">
+                        <p style="font-size: 1.1rem;"><strong>The Remixing Paradox:</strong></p>
+                        <p style="margin-top: 15px;">When I referenced Flappy Bird, Guitar Hero, Super Mario, and Pacman—I wasn't just citing mechanics. I was drawing from <em>experiences</em>, from the emotional memories those games created.</p>
+                        <p style="margin-top: 15px;"><strong>But AI processes those same references as data patterns.</strong></p>
+                        <ul style="margin: 15px 0 15px 30px; line-height: 1.8;">
+                            <li><strong>For me:</strong> "Flappy Bird" = frustration → triumph → addiction → the feeling of barely surviving</li>
+                            <li><strong>For AI:</strong> "Flappy Bird" = tap mechanic + obstacle avoidance + vertical scrolling + difficulty curve</li>
+                        </ul>
+                    </div>
+                    
+                    <p style="margin-top: 20px;"><strong>Epstein's Questions Became Real:</strong></p>
+                    <ul style="margin: 15px 0 15px 40px; line-height: 2; font-size: 1.1rem;">
+                        <li><strong>Who gets to be called a creator?</strong> Did I create the game, or did AI? I conceived it, but AI executed it. Both? Neither?</li>
+                        <li><strong>What counts as original?</strong> I remixed existing games through AI. Is that sampling or is it something new? Where's the line?</li>
+                        <li><strong>Where does influence end and replication begin?</strong> I was inspired by mechanics. AI replicated patterns. What's the difference?</li>
+                    </ul>
+                    
+                    <div style="background: #F3E5F5; padding: 25px; border-radius: 15px; border: 3px solid #C9A961; margin-top: 25px;">
+                        <h4 style="color: #C9A961;">The Authorship Question in My Game:</h4>
+                        <p style="margin-top: 15px;"><strong>My contribution:</strong> The emotional intention (recreate the "thrill" of barely surviving), the conceptual remix (combining mechanics from different games), the <em>why</em> behind design choices</p>
+                        
+                        <p style="margin-top: 15px;"><strong>AI's contribution:</strong> Execution of mechanics, code structure, visual implementation, pattern application from training data</p>
+                        
+                        <p style="margin-top: 20px; font-size: 1.1rem;"><strong style="color: #C9A961;">The Uncomfortable Truth:</strong> I can't point to the game and say "I made this" without also saying "AI made this." But I also can't say AI made it without me.</p>
+                        
+                        <p style="margin-top: 15px;">We co-created. But Epstein forces me to ask: <strong>What does co-creation mean when one partner doesn't understand what they're creating?</strong></p>
+                    </div>
+                    
+                    <br>
+                    <p style="font-style: italic; font-size: 1.2rem; text-align: center; margin-top: 25px;">"Generative AI democratizes creation, but it can also homogenize it. It empowers, but it can also obscure."</p>
+                    <p style="text-align: center; font-size: 1.1rem; margin-top: 10px;"><strong>Both are true.</strong> And I experienced both while building a simple game.</p>
+                </div>
+
+                <!-- Learning Tab -->
+                <div class="tab-content" id="act3-learning">
+                    <div class="insight-badge" style="display: block; text-align: center; font-size: 1.3rem; padding: 20px; background: #0F5257; border-color: #0D47A1;">
+                        💡 Third Insight
+                    </div>
+                    <div class="principle-box" style="border-color: #0F5257; background: #E8F5F0;">
+                        <h3 style="color: #0F5257; font-size: 1.5rem;">References work differently with AI—and that matters for creativity.</h3>
+                        
+                        <div style="margin-top: 25px; padding: 25px; background: #FFF; border-radius: 15px; border-left: 5px solid #1976D2;">
+                            <p style="font-size: 1.1rem;"><strong>For humans:</strong> References carry emotional weight, personal experience, visceral memory</p>
+                            <p style="margin-top: 10px; font-size: 1.1rem;">When I think "Flappy Bird," I feel the frustration, the addiction, the barely-surviving thrill</p>
+                            
+                            <hr style="margin: 20px 0; border: none; border-top: 2px dashed #1976D2;">
+                            
+                            <p style="font-size: 1.1rem;"><strong>For AI:</strong> References are data patterns extracted from training</p>
+                            <p style="margin-top: 10px; font-size: 1.1rem;">When AI processes "Flappy Bird," it sees: tap mechanic + obstacle avoidance + difficulty curve + pixel art style</p>
+                        </div>
+                        
+                        <div style="margin-top: 30px; padding: 25px; background: #FFF9EB; border-radius: 15px; border-left: 5px solid #D32F2F;">
+                            <h4 style="color: #C9A961; font-size: 1.2rem;">The Creative Implication:</h4>
+                            <p style="margin-top: 15px; font-size: 1.1rem;">Getting the right prompt isn't about being more specific—it's about <strong>translating emotional intentions into structural descriptions</strong> that AI can process.</p>
+                            
+                            <p style="margin-top: 20px; font-size: 1.1rem;"><strong>Example from my game:</strong></p>
+                            <ul style="margin: 15px 0 15px 30px; line-height: 1.8;">
+                                <li><strong>What I felt:</strong> "I want that barely-surviving thrill"</li>
+                                <li><strong>What didn't work:</strong> "Make it feel like Flappy Bird"</li>
+                                <li><strong>What worked better:</strong> "Implement a tap-to-jump mechanic with randomly generated obstacles at increasing speeds, where failure is one mistake away"</li>
+                            </ul>
+                            
+                            <p style="margin-top: 20px; font-size: 1.1rem;">The emotional core stayed mine. AI helped structure and execute the mechanics that <em>create</em> that emotion.</p>
+                        </div>
+                        
+                        <div style="margin-top: 30px; padding: 25px; background: #E8F5F0; border-radius: 15px; border: 4px solid #43A047;">
+                            <h4 style="color: #0D3B3B; font-size: 1.2rem;">What This Taught Me About Collaboration:</h4>
+                            <p style="margin-top: 15px; font-size: 1.1rem;">The gap between how humans and AI process references isn't a flaw to fix—<strong>it's the boundary that defines roles.</strong></p>
+                            
+                            <div style="display: flex; gap: 20px; margin-top: 25px; flex-wrap: wrap;">
+                                <div style="flex: 1; min-width: 200px; background: #FFF; padding: 20px; border-radius: 10px; border: 3px solid #43A047;">
+                                    <strong style="color: #0F5257; font-size: 1.1rem;">My Role:</strong>
+                                    <ul style="margin-top: 10px; line-height: 1.8;">
+                                        <li>Hold the emotional intention</li>
+                                        <li>Understand <em>why</em> a reference matters</li>
+                                        <li>Translate feeling into structure</li>
+                                        <li>Judge whether execution captures intent</li>
+                                    </ul>
+                                </div>
+                                <div style="flex: 1; min-width: 200px; background: #FFF; padding: 20px; border-radius: 10px; border: 3px solid #1976D2;">
+                                    <strong style="color: #0F5257; font-size: 1.1rem;">AI's Role:</strong>
+                                    <ul style="margin-top: 10px; line-height: 1.8;">
+                                        <li>Process structural descriptions</li>
+                                        <li>Execute mechanics efficiently</li>
+                                        <li>Apply patterns from training data</li>
+                                        <li>Generate consistent implementation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <p style="margin-top: 25px; font-size: 1.15rem; text-align: center; background: #FFF; padding: 20px; border-radius: 10px;">
+                                <strong style="color: #0D3B3B;">Creativity works based on the clarity you have in your head and how well you articulate it—but effective collaboration also requires understanding what AI can and cannot process from your vision.</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESOLUTION -->
+        <div class="checkpoint">
+            <div class="checkpoint-circle resolution" onclick="toggleContent('resolution')">
+                <span class="checkpoint-icon">🎯</span>
+            </div>
+            <div class="checkpoint-label">Resolution</div>
+            <div class="checkpoint-subtitle">My Position</div>
+            
+            <div class="content-panel" id="resolution-content">
+                <div style="text-align: center; padding: 30px; background: linear-gradient(135deg, #E8F5F0 0%, #FFF9EB 100%); border-radius: 12px; margin-bottom: 30px; border: 2px solid #C9A961;">
+                    <h2 style="color: #0D3B3B; font-size: 2rem; line-height: 1.5; font-family: 'Cormorant Garamond', serif; font-weight: 700;">
+                        We should approach creative collaboration with AI as a partnership of complementary capabilities—where humans define what's possible and AI makes it possible—while maintaining active awareness of the gaps between us.
+                    </h2>
+                </div>
+
+                <h3 style="font-size: 1.8rem; color: #2C2C2C; margin: 30px 0 20px;">Five Principles for AI Collaboration:</h3>
+
+                <div class="principle-box">
+                    <div class="principle-number">1</div>
+                    <div class="principle-title">Maintain Distinct Roles</div>
+                    <p><strong>Humans do:</strong> Define meaningful questions, provide emotional/contextual understanding, make judgment calls, hold the "why"</p>
+                    <p style="margin-top: 10px;"><strong>AI does:</strong> Execute structure, process patterns, generate variations quickly, handle repetitive creation</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #FFF; border-radius: 8px;">
+                        <strong>Example:</strong> In the game project, I decided what "thrill" meant and why it mattered (human judgment). Claude implemented the mechanics that create that feeling (pattern execution).
+                    </p>
+                </div>
+
+                <div class="principle-box">
+                    <div class="principle-number">2</div>
+                    <div class="principle-title">Match Task to Capability</div>
+                    <p><strong>AI excels at:</strong> Structured tasks with clear parameters (assessment tool), pattern recognition, rapid prototyping, implementation</p>
+                    <p style="margin-top: 10px;"><strong>AI struggles with:</strong> Contextual nuance, authentic empathy (Nomi), understanding <em>why</em> something matters, holding complexity without flattening</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #FFF; border-radius: 8px;">
+                        <strong>Example:</strong> Nomi struggled because it needed to <em>be</em> empathetic. Assessment tool succeeded because it needed to <em>ask questions about</em> empathy.
+                    </p>
+                </div>
+
+                <div class="principle-box">
+                    <div class="principle-number">3</div>
+                    <div class="principle-title">Clarity Is Power</div>
+                    <p>The clearer your vision, the more effectively AI can execute. But clarity isn't rigid specifications—it's <strong>understanding the core of what you're building.</strong></p>
+                    <p style="margin-top: 15px; padding: 15px; background: #FFF; border-radius: 8px;">
+                        <strong>Week 1:</strong> Emotional concept clear → eventually succeeded<br>
+                        <strong>Week 2:</strong> Research foundation clear → assessment tool excellent<br>
+                        <strong>Week 5:</strong> Remix intention clear → AI executed mechanics effectively when I translated feeling into structure
+                    </p>
+                </div>
+
+                <div class="principle-box">
+                    <div class="principle-number">4</div>
+                    <div class="principle-title">Work With Gaps, Not Against Them</div>
+                    <p>AI doesn't understand emotion, context, or nuance like humans do. <strong>That's not a flaw—it's information.</strong> The gaps reveal where human judgment is essential.</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #FFF; border-radius: 8px;">
+                        <strong>Example:</strong> When Claude couldn't process "Flappy Bird" the way I experienced it, that wasn't failure—it showed me I needed to translate emotional intention into structural descriptions. The gap clarified my role.
+                    </p>
+                </div>
+
+                <div class="principle-box">
+                    <div class="principle-number">5</div>
+                    <div class="principle-title">Stay Critically Aware</div>
+                    <p>Recognize AI has biases (even when fighting bias) • AI democratizes creation but can homogenize • References work differently for AI (data) vs humans (emotion) • Efficiency gains risk losing richness and nuance</p>
+                    <p style="margin-top: 15px; padding: 15px; background: #FFF; border-radius: 8px;">
+                        <strong>Remember Crawford's question:</strong> What's in the container? What's been removed? Who benefits?
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLOSING -->
+        <div class="checkpoint">
+            <div class="checkpoint-circle closing" onclick="toggleContent('closing')">
+                <span class="checkpoint-icon">🌟</span>
+            </div>
+            <div class="checkpoint-label">Closing</div>
+            <div class="checkpoint-subtitle">What Changed</div>
+            
+            <div class="content-panel" id="closing-content">
+                <p style="font-size: 1.3rem; line-height: 1.8;">
+                    I started with <strong>skepticism</strong> and a simple question: <em>Can AI help me create what I imagine?</em>
+                </p>
+                <br>
+                <p style="font-size: 1.3rem; line-height: 1.8;">
+                    What I discovered: <strong style="color: #C9A961;">The question itself was incomplete.</strong>
+                </p>
+                <br>
+                <div style="background: #FFF9EB; padding: 30px; border-radius: 20px; border: 4px solid #F9A825; margin: 30px 0;">
+                    <p style="font-size: 1.2rem; line-height: 1.8;">
+                        It's not about whether AI <em>can</em> help—it clearly can. Three projects in six weeks prove that.
+                    </p>
+                    <br>
+                    <p style="font-size: 1.3rem; line-height: 1.8;">
+                        <strong>The real question is:</strong> How do we collaborate in ways that preserve what makes human creativity valuable?
+                    </p>
+                </div>
+
+                <h3 style="font-size: 1.8rem; margin: 30px 0 20px;">What Makes Human Creativity Valuable:</h3>
+                <ul style="font-size: 1.2rem; line-height: 2; margin: 0 0 0 40px;">
+                    <li><strong>Judgment</strong> (knowing what matters and why)</li>
+                    <li><strong>Context</strong> (understanding the terrain, not just the data)</li>
+                    <li><strong>Emotion</strong> (feeling the weight of meaning, not just processing patterns)</li>
+                    <li><strong>Complexity</strong> (holding nuance without flattening it)</li>
+                    <li><strong>Purpose</strong> (defining what's possible before AI makes it possible)</li>
+                </ul>
+
+                <div style="margin: 40px 0; padding: 30px; background: linear-gradient(135deg, #E8F5F0 0%, #FDFCFB 100%); border: 4px solid #43A047; border-radius: 20px;">
+                    <h3 style="color: #0D3B3B; font-size: 1.8rem; margin-bottom: 20px;">What I Learned:</h3>
+                    <p style="font-size: 1.2rem; line-height: 1.8;">
+                        <strong>Interactive Story</strong> showed me AI makes ideas tangible—but raised questions about what's in the container.
+                    </p>
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-top: 15px;">
+                        <strong>Chatbot & Assessment Tool</strong> taught me the difference between simulation and structure—AI struggles with empathy but excels at scaffolding human judgment.
+                    </p>
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-top: 15px;">
+                        <strong>Game Project</strong> revealed how references work differently—AI processes data patterns while humans bring emotional intentions. The gap defines our roles in collaboration.
+                    </p>
+                </div>
+
+                <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #0D3B3B 0%, #0F5257 100%); color: #F5F5F0; border-radius: 12px; margin: 40px 0;">
+                    <p style="font-size: 2rem; line-height: 1.6; font-family: 'Cormorant Garamond', serif;">
+                        <strong style="color: #C9A961;">My creativity</strong> lies in thinking what's possible.
+                    </p>
+                    <p style="font-size: 2rem; line-height: 1.6; margin-top: 20px; font-family: 'Cormorant Garamond', serif;">
+                        <strong style="color: #E8F5F0;">AI's creativity</strong> lies in making that possible.
+                    </p>
+                    <p style="font-size: 1.3rem; margin-top: 30px; color: #E0E0E0;">
+                        The partnership works when I understand which is which.
+                    </p>
+                </div>
+
+                <p style="font-size: 1.2rem; text-align: center; font-style: italic; margin-top: 30px;">
+                    That's not a technical answer. It's a philosophical one, grounded in practice.
+                </p>
+                <p style="font-size: 1.2rem; text-align: center; font-style: italic; margin-top: 15px;">
+                    <strong>And it's where I am after six weeks of vibe coding.</strong>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <h3>📚 Credits & Acknowledgments</h3>
+        <p style="margin-top: 20px; line-height: 1.8;">
+            <strong>Sneha Wadhwa</strong><br>
+            Master's Candidate, Learning Design, Innovation & Technology<br>
+            Harvard Graduate School of Education • Fall 2024
+        </p>
+        <p style="margin-top: 20px;">
+            <strong>Course:</strong> EDU T564A - Vibe Coding
+        </p>
+        <p style="margin-top: 20px;">
+            <strong>Readings:</strong> Kate Crawford • Ruha Benjamin • Ziv Epstein
+        </p>
+        <p style="margin-top: 30px; font-style: italic;">
+            All projects, reflections, and synthesis are my original work,<br>
+            grounded in six weeks of hands-on experimentation with AI as creative partner.
+        </p>
+    </div>
+
+    <script>
+        function toggleContent(id) {
+            const panel = document.getElementById(id + '-content');
+            panel.classList.toggle('active');
+        }
+
+        function showTab(section, tabName) {
+            // Hide all tabs in this section
+            const sectionContent = document.getElementById(section + '-content');
+            const tabs = sectionContent.querySelectorAll('.tab-content');
+            const btns = sectionContent.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            btns.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(section + '-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Smooth scroll reveal for decorative elements
+        window.addEventListener('scroll', function() {
+            const checkpoints = document.querySelectorAll('.checkpoint');
+            checkpoints.forEach((checkpoint, index) => {
+                const rect = checkpoint.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    checkpoint.style.opacity = '1';
+                    checkpoint.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize checkpoint animations
+        document.querySelectorAll('.checkpoint').forEach((checkpoint, index) => {
+            checkpoint.style.opacity = '0';
+            checkpoint.style.transform = 'translateY(50px)';
+            checkpoint.style.transition = 'all 0.6s ease';
+        });
+    </script>
+</body>
+</html>
